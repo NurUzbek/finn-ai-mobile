@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/finn_glass.dart';
 import '../theme/finn_tokens.dart';
 import '../widgets/finn_screen.dart';
 import '../widgets/common.dart';
@@ -128,23 +129,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       children: [
         const SizedBox(height: 8),
         // ── Filtr chiplari ──
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          child: Row(children: [
-            _chip(t, label: tr('common.all'), idx: 0),
-            const SizedBox(width: 8),
-            _chip(t,
-                label: muhim > 0
-                    ? '${tr('notif.important')} $muhim'
-                    : tr('notif.important'),
-                idx: 1,
-                dot: t.red),
-            const SizedBox(width: 8),
-            _chip(t, label: tr('notif.payment'), idx: 2),
-            const SizedBox(width: 8),
-            _chip(t, label: tr('nav.risk'), idx: 3),
-          ]),
+        FinnSeg(
+          solid: true,
+          index: _filter,
+          onChanged: (i) => setState(() => _filter = i),
+          items: [
+            FinnSegItem(tr('common.all')),
+            FinnSegItem(tr('notif.important'),
+                count: muhim > 0 ? muhim : null, dot: t.red),
+            FinnSegItem(tr('notif.payment')),
+            FinnSegItem(tr('nav.risk')),
+          ],
         ),
         const SizedBox(height: 16),
         if (list.isEmpty)
@@ -192,6 +187,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       );
 
   // ── Filtr chipi ──
+  // ignore: unused_element
   Widget _chip(FinnTokens t,
       {required String label, required int idx, Color? dot}) {
     final on = _filter == idx;

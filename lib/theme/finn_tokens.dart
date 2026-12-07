@@ -108,17 +108,17 @@ class FinnTokens extends ThemeExtension<FinnTokens> {
     amber: Color(0xFFE8912A),
     purple: Color(0xFF8B5CF6),
     teal: Color(0xFF14B8C6),
-    bg: Color(0xFFF7F9FC),
+    bg: Color(0xFFEEF2F9),
     card: Color(0xFFFFFFFF),
-    page: Color(0xFFE9EDF4),
-    key: Color(0x0A0A1027), // rgba(10,16,39,.04)
-    ink: Color(0xFF080D1C),
-    ink2: Color(0xFF565F73),
-    ink3: Color(0xFF98A0B2),
-    ink4: Color(0xFFC7CCD8),
-    line: Color(0x120A1027), // rgba(10,16,39,.07)
-    line2: Color(0x0B0A1027), // rgba(10,16,39,.045)
-    glass: Color(0xB8FFFFFF), // rgba(255,255,255,.72)
+    page: Color(0xFFDDE4F1),
+    key: Color(0x0D0A1027), // rgba(10,16,39,.04)
+    ink: Color(0xFF0A1024),
+    ink2: Color(0xFF3B4357),
+    ink3: Color(0xFF646D81),
+    ink4: Color(0xFF8F97A9),
+    line: Color(0x170A1027), // rgba(10,16,39,.07)
+    line2: Color(0x0F0A1027), // rgba(10,16,39,.045)
+    glass: Color(0xF5FFFFFF), // rgba(255,255,255,.72)
     tRed: Color(0x12E8394E),
     tAmb: Color(0x1AE8912A),
     tGrn: Color(0x1A12B981),
@@ -154,17 +154,17 @@ class FinnTokens extends ThemeExtension<FinnTokens> {
     amber: Color(0xFFE8912A),
     purple: Color(0xFF8B5CF6),
     teal: Color(0xFF14B8C6),
-    bg: Color(0xFF070A12),
-    card: Color(0xFF0F1520),
-    page: Color(0xFF0A0E17),
-    key: Color(0x0DFFFFFF), // rgba(255,255,255,.05)
-    ink: Color(0xFFF0F3F9),
-    ink2: Color(0xFF98A2B8),
-    ink3: Color(0xFF646F86),
-    ink4: Color(0xFF3A4459),
-    line: Color(0x14FFFFFF), // rgba(255,255,255,.08)
-    line2: Color(0x0DFFFFFF), // rgba(255,255,255,.05)
-    glass: Color(0xB3141B2A), // rgba(20,27,42,.70)
+    bg: Color(0xFF060B1A),
+    card: Color(0xFF111A2E),
+    page: Color(0xFF03060F),
+    key: Color(0x12FFFFFF), // rgba(255,255,255,.05)
+    ink: Color(0xFFF3F6FC),
+    ink2: Color(0xFFBCC5D9),
+    ink3: Color(0xFF909AB0),
+    ink4: Color(0xFF6A748C),
+    line: Color(0x1FFFFFFF), // rgba(255,255,255,.08)
+    line2: Color(0x14FFFFFF), // rgba(255,255,255,.05)
+    glass: Color(0xF2161F36), // rgba(20,27,42,.70)
     tRed: Color(0x21E8394E),
     tAmb: Color(0x24E8912A),
     tGrn: Color(0x2412B981),

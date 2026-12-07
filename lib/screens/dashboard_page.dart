@@ -156,8 +156,8 @@ class _DashboardPageState extends State<DashboardPage> {
       demoData: const ['soliq'],
         title: tr('nav.home'),
         subtitle: tr('dash.subtitle'),
-        navIndex: widget.navIndex,
-        onNavChanged: widget.onNavChanged,
+        showNav: false,
+        reserveNav: true,
         children: [Padding(padding: const EdgeInsets.only(top: 130), child: body)],
       );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/finn_tokens.dart';
 import '../widgets/finn_bead_nav.dart';
+import '../widgets/finn_glass.dart';
 import '../widgets/gov_sources.dart';
 import '../services/i18n.dart';
 
@@ -69,6 +70,7 @@ class FinnScreen extends StatelessWidget {
       backgroundColor: t.bg,
       body: Stack(
         children: [
+          const Positioned.fill(child: FinnGlow()),
           SafeArea(
             bottom: false,
             child: Column(

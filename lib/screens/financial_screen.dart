@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/finn_glass.dart';
 import '../theme/finn_tokens.dart';
 import '../widgets/finn_screen.dart';
 import '../services/api.dart';
@@ -153,16 +154,17 @@ class _FinancialScreenState extends State<FinancialScreen> {
       );
 
   // ── Segmentlar (.chips / .chip) ─────────────────────────────────
-  Widget _chips(FinnTokens t) {
-    final labels = [tr('fin.month'), tr('fin.quarter'), tr('fin.year')];
-    return Row(children: [
-      for (int i = 0; i < labels.length; i++) ...[
-        _chip(t, labels[i], i == _period, () => setState(() => _period = i)),
-        if (i != labels.length - 1) const SizedBox(width: 8),
-      ],
-    ]);
-  }
+  Widget _chips(FinnTokens t) => FinnSeg(
+        index: _period,
+        onChanged: (i) => setState(() => _period = i),
+        items: [
+          FinnSegItem(tr('fin.month')),
+          FinnSegItem(tr('fin.quarter')),
+          FinnSegItem(tr('fin.year')),
+        ],
+      );
 
+  // ignore: unused_element
   Widget _chip(FinnTokens t, String label, bool on, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,

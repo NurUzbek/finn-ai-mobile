@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import '../main.dart';
 import '../theme/finn_tokens.dart';
-import '../widgets/finn_screen.dart';
-import '../widgets/finn_bead_nav.dart';
+import '../widgets/finn_glass.dart';
+import '../services/i18n.dart';
 import '../services/sfx.dart';
 import '../services/api.dart';
 import '../services/plan.dart';
@@ -33,6 +33,17 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _i = 0;
+  int _unread = 0;
+
+  /// O'qilmagan bildirishnomalar soni — dumaloq tugmadagi belgi uchun.
+  Future<void> _loadUnread() async {
+    try {
+      final d = await Api.notifications();
+      final list = (d['notifications'] ?? d['data'] ?? d['items']) as List? ?? const [];
+      final n = list.where((e) => e is Map && e['read'] != true).length;
+      if (mounted) setState(() => _unread = n);
+    } catch (_) {}
+  }
 
   @override
   void initState() {
@@ -46,6 +57,7 @@ class _HomeShellState extends State<HomeShell> {
     if (!kIsWeb) PushService.registerAfterLogin();
     // Boshqa ekranlar (push) homeTab orqali tabga sakray oladi.
     homeTab.addListener(_onTab);
+    _loadUnread();
     Future.delayed(const Duration(seconds: 8), () {
       if (mounted) PlanState.i.markLoaded();
     });
@@ -70,8 +82,10 @@ class _HomeShellState extends State<HomeShell> {
     if (i == _i) return;
     Sfx.i.pop();
     HapticFeedback.selectionClick();
+    final leftNotif = _i == 4;
     homeTab.value = i;
     setState(() => _i = i);
+    if (leftNotif) _loadUnread();
   }
 
   Future<void> logout() async {
@@ -91,7 +105,7 @@ class _HomeShellState extends State<HomeShell> {
           height: 54,
           decoration: BoxDecoration(
             gradient: FinnTokens.brand,
-            borderRadius: BorderRadius.circular(18),
+            shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFF1745C9).withValues(alpha: .42),
@@ -131,17 +145,28 @@ class _HomeShellState extends State<HomeShell> {
           // "Material yo'q" debug tag chizig'i chiqadi (nav Scaffold tashqarisida).
           child: Material(
             type: MaterialType.transparency,
-            child: FinnBeadNav(
+            child: FinnGlassDock(
               index: _i,
               onChanged: _go,
-              items: finnNavItems(),
+              // TZ mobil modullari: 5 bo'lim panelda, Bildirishnomalar alohida tugmada.
+              items: [
+                FinnDockItem(0, Icons.home_rounded, tr('nav.home')),
+                FinnDockItem(1, Icons.apartment_rounded, tr('nav.orgs')),
+                FinnDockItem(2, Icons.swap_vert_rounded, tr('nav.monitoring')),
+                FinnDockItem(3, Icons.assessment_outlined, tr('nav.data')),
+                FinnDockItem(5, Icons.person_rounded, tr('nav.profile')),
+              ],
+              orbIndex: 4,
+              orbIcon: Icons.notifications_rounded,
+              orbLabel: tr('nav.notif'),
+              badge: _unread,
             ),
           ),
         ),
         // Nav ustida, o'ngda (dizayn: .fabai).
         Positioned(
-          right: 16,
-          bottom: 112 + bottomInset,
+          right: 18,
+          bottom: 94 + bottomInset,
           child: _aiFab(context),
         ),
       ],

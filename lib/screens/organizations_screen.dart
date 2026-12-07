@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/api.dart';
 import '../widgets/add_forms.dart';
 import '../services/i18n.dart';
+import '../widgets/finn_glass.dart';
 import '../theme/finn_tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/finn_screen.dart';
@@ -181,19 +182,17 @@ class _OrganizationsScreenState extends State<OrganizationsScreen> {
       );
 
   // ── Filter chiplari (.chips / .chip) ──
-  Widget _chips(FinnTokens t, int total, int debtor, int clean) =>
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        child: Row(children: [
-          _chip(t, 0, tr('common.all'), total, null),
-          const SizedBox(width: 8),
-          _chip(t, 1, tr('org.debtor'), debtor, t.red),
-          const SizedBox(width: 8),
-          _chip(t, 2, tr('org.clean'), clean, t.green),
-        ]),
+  Widget _chips(FinnTokens t, int total, int debtor, int clean) => FinnSeg(
+        index: _filter,
+        onChanged: (i) => setState(() => _filter = i),
+        items: [
+          FinnSegItem(tr('common.all'), count: total),
+          FinnSegItem(tr('org.debtor'), count: debtor, dot: t.red),
+          FinnSegItem(tr('org.clean'), count: clean, dot: t.green),
+        ],
       );
 
+  // ignore: unused_element
   Widget _chip(FinnTokens t, int idx, String label, int count, Color? dot) {
     final sel = _filter == idx;
     final fg = sel ? Colors.white : t.ink2;
